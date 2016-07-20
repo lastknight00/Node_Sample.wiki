@@ -4,7 +4,7 @@ array의 모든 element를 순차적으로 접근하면서 callback 함수를 �
 `var body = items.map(function(item, i) { return i + ') ' + item; }).join('\n');`
 #B
 ##Buffer.byteLength();
-Response를 빠르게 보내기 위해 Content-Length를 세팅해주는데 body.length()를 사용하면 String의 길이가 나오게 되어 Byte 길이를 넘겨주지 못하게 된다. 따라서 아래처럼 사용해야 한다.
->    res.setHeader('Content-Length', Buffer.byteLength(body));
+Response를 빠르게 보내기 위해 Content-Length를 세팅해주는데 body.length()를 사용하면 String의 길이가 나오게 되어 Byte 길이를 넘겨주지 못하게 된다. 따라서 아래처럼 사용해야 한다.<br>
+`res.setHeader('Content-Length', Buffer.byteLength(body));`
 
 #C
