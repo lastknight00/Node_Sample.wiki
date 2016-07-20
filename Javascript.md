@@ -1,7 +1,9 @@
 #A
 ##Array.map();
 array의 모든 element를 순차적으로 접근하면서 callback 함수를 호출하고, 접근한 element를 callback이 반환한 값으로 변경된다. <br>callback 함수에 제공되는 파라미터는 element의 value와 index다.<br>
-`var body = items.map(function(item, i) {<br>    return i + ') ' + item;<br>}).join('\n');`
+`var body = items.map(function(item, i) {
+    return i + ') ' + item;
+}).join('\n');`
 #B
 ##Buffer.byteLength();
 Response를 빠르게 보내기 위해 Content-Length를 세팅해주는데 body.length()를 사용하면 String의 길이가 나오게 되어 Byte 길이를 넘겨주지 못하게 된다. 따라서 아래처럼 사용해야 한다.<br>
