@@ -23,3 +23,100 @@ fs.stat(path, function(err, stat) {
 	}
 });
 ```
+#N
+##nimble
+###nimble.series([function(callback),...])
+series 함수의 파라미터로 받은 함수 배열들을 순차적으로(동기식) 처리한다.(함수 수행 도중 callback(true)를 호출하면 수행중인 함수까지만 수행하고 다음 함수가 수행되지 않는다.(공식 문서가 아님. 실험을 통한 결과이므로 실제 의도와 다를 수 있음)
+```javascript
+var flow = require('nimble');
+flow.series([
+	function(callback){
+		setTimeout(function(){
+			console.log('I execute first.');
+			callback();
+		},1000);
+	},
+	function(callback){
+		setTimeout(function(){
+			console.log('I execute next.');
+			callback(true);
+			console.log('aaa');
+		},500);
+	},
+	function(callback){
+		setTimeout(function(){
+			console.log('I execute last.');
+			callback();
+		},100);
+	}
+]);
+```
+###nimble.parallel([function(callback),...])
+series 함수의 파라미터로 받은 함수 배열들을 병렬로(동시에) 처리한다.(callback이 왜 있는지 모르겠음)
+```javascript
+var flow = require('nimble');
+flow.parallel([
+	function(callback){
+		setTimeout(function(){
+			console.log('I execute first.');
+			callback(true);
+		},1000);
+	},
+	function(callback){
+		setTimeout(function(){
+			console.log('I execute next.');
+			callback(true);
+		},500);
+	},
+	function(callback){
+		setTimeout(function(){
+			console.log('I execute last.');
+			callback();
+		},100);
+	}
+]);
+```
+parallel과 series를 이용하여 다수의 선작업이 모두 종료된 후 후처리를 하도록 구현할 수 있다.
+```javascript
+var flow = require('nimble');
+var exec = require('child_process').exec;
+
+function downloadNodeVersion(version, destination, callback) {
+	var url = 'http://nodejs.org/dist/node-v' + version + '.tar.gz';
+	var filepath = destination + '/' + version + '.tgz';
+	exec('curl ' + url + ' >' + filepath, callback);
+}
+
+flow.series([
+    function(callback) {
+    	flow.parallel([
+    	    function(callback) {
+    	    	console.log('Downloading Node v0.4.6...');
+    	    	downloadNodeVersion('0.4.6', '/tmp', callback);
+    	    },
+    	    function(callback) {
+    	    	console.log('Downloading Node v0.4.7...');
+    	    	downloadNodeVersion('0.4.7', '/tmp', callback);
+    	    }
+    	], callback);
+    },
+    function(callback) {
+    	console.log('Creating archive of downloaded files...');
+    	exec('tar cvf node_distros.tar /tmp/0.4.6.tgz /tmp/0.4.7.tgz',
+    			function(error, stdout, stderr) {
+    		console.log('All done!');
+    		callback();
+    	});
+    }
+]);
+```
+#Q
+##querystring
+###querystring.parse(str)
+URL을 통해 전달받은 string을 map(key, value쌍) 형태로 반환한다.
+```javascript
+body = 'item=take+ferrets+to+the+vet';
+var obj = qs.parse(body);//[item : 'take ferrets to the vet']으로 반환된다.
+items.push(obj.item);
+show(res);
+```
