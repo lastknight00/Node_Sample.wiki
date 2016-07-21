@@ -1,4 +1,51 @@
 #F
+##formidable
+###formiable.IncommingForm()
+multipart/form-data 데이터를 전달받아 처리할 객체를 만든다.
+```javascript
+var form = new formidable.IncomingForm();
+```
+###formidable.parse(req, function(err, fields, files))
+request객체로부터 multipart/form-data를 받아들여, 에러, 필드(input), 파일객체들을 전달받아 callback 함수를 수행한다.
+```javascript
+form.parse(req, function(err, fields, files) {
+	console.log(fields);
+	console.log(files);
+	res.end('upload complete');
+});
+```
+###formidable.on('event',function())
+multipart/form-data 데이터가 전달될 때 그에 맞는 이벤트가 호출되고, callback 함수를 호출한다.
+* file<br>
+-param : field, value<br>
+-파일이 아닌 일반 form 데이터가 전달 될 때 element의 name과 value가 전달된다.<br>
+```javascript
+form.on('file', function(name, file) {
+	console.log(name);
+	console.log(file);
+});
+```
+* field<br>
+-param : name, file<br>
+-파일이 전달 될 때 element의 name과 file 정보를 담은 객체가 전달된다.<br>
+```javascript
+form.on('field', function(field, value) {
+	console.log(field);
+	console.log(value);
+});
+```
+* progress<br>
+-param : byteReceived, bytesExpected<br>
+파일을 읽어들이면서 받아들인 byte 수, 파일의 전체 byte수를 전달한다.<br>
+```javascript
+form.on('progress', function(bytesReceived, bytesExcepted) {
+	var percent = Math.floor(bytesReceived / bytesExcepted * 100);
+	console.log(percent);
+});
+```
+* end<br>
+전송이 끝나면 이벤트를 발생한다.
+
 ##fs.stat(path,function(err,stat))
 path에 해당하는 파일의 상태를 불러온다.<br>
 파일이 없으면 err에 'ENOENT'가 반환되고, 정상인 경우 fs.stats 객체가 반환되고 callback 함수가 호출된다.
