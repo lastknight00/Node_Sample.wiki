@@ -6,3 +6,5 @@
 #TLS/SSL
 #RIA(Rich Internet Application)
 #Protocol Overhead
+#LDAP
+#GSSAPI
