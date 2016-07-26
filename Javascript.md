@@ -20,4 +20,13 @@ Response를 빠르게 보내기 위해 Content-Length를 세팅해주는데 body
 res.setHeader('Content-Length', Buffer.byteLength(body));`
 ```
 
-#C
+#F
+##Function.apply(obj, arr)
+Function 함수를 호출하는데, Function 함수 내에서 this로 사용될 객체를 obj에, Function 함수의 파라미터를 arr 배열에 넣어서 호출한다.
+```javascript
+function fn(a, b, c) {
+    console.log(a + ', ' + b + ', ' + c);
+}
+var args = ['abc','cde','fgh'];
+fn.apply(null, args);
+```
